@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> صرافی دوسکی -   بۆرسە</title>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0d1527;
+            --card-bg: rgba(22, 33, 62, 0.85);
+            --neon-blue: #00d2ff;
+            --neon-purple: #9d4edd;
+            --gold-accent: #ffb703;
+            --text-main: #ffffff;
+            --text-sub: #8d99ae;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Vazirmatn', sans-serif;
+        }
+
+        body {
+            background: radial-gradient(circle at top, #1b2a4a 0%, #080e1a 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 15px 10px;
+            color: var(--text-main);
+        }
+
+        .main-board {
+            width: 100%;
+            max-width: 850px;
+            background: var(--card-bg);
+            border-radius: 25px;
+            padding: 20px;
+            border: 2px solid rgba(0, 210, 255, 0.25);
+            box-shadow: 0 0 40px rgba(0, 210, 255, 0.15);
+            backdrop-filter: blur(20px);
+        }
+
+        /* Header Style */
+        .board-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 15px;
+            border-bottom: 2px dashed rgba(255, 255, 255, 0.15);
+            margin-bottom: 20px;
+        }
+
+        .brand-title {
+            font-size: clamp(2rem, 5vw, 3.2rem);
+            font-weight: 900;
+            background: linear-gradient(45deg, var(--neon-blue), #3a86ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1;
+        }
+
+        .brand-subtitle {
+            font-size: clamp(1rem, 2.5vw, 1.3rem);
+            color: var(--gold-accent);
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+
+        .clock-widget {
+            background: rgba(0, 0, 0, 0.4);
+            padding: 8px 18px;
+            border-radius: 18px;
+            border: 1px solid rgba(0, 210, 255, 0.3);
+            text-align: center;
+        }
+
+        .clock-date {
+            font-size: clamp(0.75rem, 2vw, 1.1rem);
+            color: var(--text-sub);
+            font-weight: 700;
+        }
+
+        .clock-time {
+            font-size: clamp(1.1rem, 3.5vw, 1.8rem);
+            font-weight: 900;
+            color: var(--neon-blue);
+            line-height: 1.1;
+        }
+
+        /* Titles Bar */
+        .titles-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1.2fr;
+            text-align: center;
+            font-size: clamp(1rem, 3vw, 1.5rem);
+            font-weight: 900;
+            color: var(--gold-accent);
+            margin-bottom: 12px;
+            padding: 0 5px;
+        }
+
+        .titles-grid span {
+            display: block;
+            font-size: clamp(0.7rem, 2vw, 0.95rem);
+            color: var(--text-sub);
+            font-weight: 700;
+        }
+
+        /* Items Container */
+        .currency-container {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .currency-card {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1.2fr;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.04);
+            padding: 8px 12px;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .currency-card.usd-special {
+            background: linear-gradient(90deg, rgba(157, 78, 221, 0.25), rgba(58, 134, 255, 0.25));
+            border: 1.5px solid var(--neon-purple);
+        }
+
+        .price-badge {
+            background: linear-gradient(135deg, #0077b6 0%, #00b4d8 100%);
+            color: #ffffff;
+            font-size: clamp(0.95rem, 3.2vw, 1.6rem);
+            font-weight: 900;
+            text-align: center;
+            padding: 8px 2px;
+            border-radius: 12px;
+        }
+
+        .usd-special .price-badge {
+            background: linear-gradient(135deg, var(--neon-purple), #7209b7);
+        }
+
+        .currency-details {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 8px;
+            font-size: clamp(0.85rem, 2.8vw, 1.4rem);
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        .flag-icon {
+            width: clamp(26px, 6vw, 40px);
+            height: clamp(18px, 4vw, 26px);
+            object-fit: cover;
+            border-radius: 4px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+        }
+
+        .footer-status {
+            margin-top: 20px;
+            text-align: center;
+            font-size: clamp(0.75rem, 2.2vw, 1.05rem);
+            font-weight: 800;
+            color: var(--neon-blue);
+            background: rgba(0, 210, 255, 0.08);
+            padding: 10px;
+            border-radius: 15px;
+            border: 1px solid rgba(0, 210, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .pulse-dot {
+            width: 8px;
+            height: 8px;
+            background: #00f5d4;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #00f5d4;
+        }
+    </style>
+</head>
+<body>
+
+<div class="main-board">
+    <div class="board-header">
+        <div>
+            <div class="brand-title">صرافی دوسکی</div>
+            <div class="brand-subtitle">صرافی دوسکی</div>
+        </div>
+        <div class="clock-widget">
+            <div class="clock-date" id="date-field">----/--/--</div>
+            <div class="clock-time" id="time-field">--:--:--</div>
+        </div>
+    </div>
+
+    <div class="titles-grid">
+        <div>SELL <span>فروشتن / بيع</span></div>
+        <div>BUY <span>كرين / شراء</span></div>
+        <div>CURRENCY <span>دراو / العملة</span></div>
+    </div>
+
+    <div class="currency-container" id="currency-list"></div>
+
+    <div class="footer-status">
+        <span class="pulse-dot"></span> بەستراوەتەوە بە بۆرسەی ڕاستەوخۆی عێراق و جیهان
+    </div>
+    <span class="pulse-dot"></span>ناونیشان:سۆران ناو بازاری دولارفروشان
+</div>
+
+<script>
+    const dataList = [
+        { code: 'USD', name: 'دۆلار', buy: '153,850', sell: '154,150', flag: 'https://flagcdn.com/w80/us.png', isUsd: true },
+        { code: 'IQD', name: 'دینار', buy: '153,850', sell: '154,000', flag: 'https://flagcdn.com/w80/iq.png' },
+        { code: 'EUR', name: 'يۆڕۆ', buy: '114.75', sell: '115.35', flag: 'https://flagcdn.com/w80/eu.png' },
+        { code: 'GBP', name: 'پاوەند', buy: '133.50', sell: '134.25', flag: 'https://flagcdn.com/w80/gb.png' },
+        { code: 'TRY', name: 'توركى', buy: '4,850', sell: '4,720', flag: 'https://flagcdn.com/w80/tr.png' },
+        { code: 'IRR', name: 'توومەن', buy: '22,000,000', sell: '18,000,000', flag: 'https://flagcdn.com/w80/ir.png' },
+        { code: 'NOK', name: 'نەرویجى', buy: '89.00', sell: '92.00', flag: 'https://flagcdn.com/w80/no.png' },
+        { code: 'SEK', name: 'سویدی', buy: '89.75', sell: '92.00', flag: 'https://flagcdn.com/w80/se.png' },
+        { code: 'JOD', name: 'ئوردنى', buy: '71.00', sell: '68.00', flag: 'https://flagcdn.com/w80/jo.png' },
+        { code: 'SAR', name: 'سعودى', buy: '385.00', sell: '370.00', flag: 'https://flagcdn.com/w80/sa.png' },
+        { code: 'AED', name: 'ئیماراتى', buy: '377.00', sell: '367.00', flag: 'https://flagcdn.com/w80/ae.png' },
+        { code: 'CAD', name: 'كەنەدى', buy: '69.50', sell: '71.50', flag: 'https://flagcdn.com/w80/ca.png' },
+        { code: 'AUD', name: 'ئوسترالى', buy: '69.00', sell: '70.50', flag: 'https://flagcdn.com/w80/au.png' }
+    ];
+
+    function renderBoard() {
+        const list = document.getElementById('currency-list');
+        list.innerHTML = '';
+        dataList.forEach(item => {
+            const row = document.createElement('div');
+            row.className = `currency-card ${item.isUsd ? 'usd-special' : ''}`;
+            row.innerHTML = `
+                <div class="price-badge">${item.sell}</div>
+                <div class="price-badge">${item.buy}</div>
+                <div class="currency-details">
+                    <span>${item.code} ${item.name}</span>
+                    <img src="${item.flag}" class="flag-icon" alt="${item.code}">
+                </div>
+            `;
+            list.appendChild(row);
+        });
+    }
+
+    function updateTime() {
+        const now = new Date();
+        document.getElementById('date-field').textContent = now.toISOString().split('T')[0];
+        document.getElementById('time-field').textContent = now.toTimeString().split(' ')[0];
+    }
+
+    renderBoard();
+    updateTime();
+    setInterval(updateTime, 1000);
+</script>
+
+</body>
+</html>
